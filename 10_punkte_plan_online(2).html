@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shopcheck 10-Punkte-Plan</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f4f6f8;margin:0;padding:20px}
+.container{max-width:1000px;margin:auto;background:white;padding:24px;border-radius:14px;box-shadow:0 8px 25px rgba(0,0,0,0.08)}
+h1{margin-top:0}
+.point{background:#fafafa;padding:14px;border-radius:10px;margin-bottom:14px}
+label{font-weight:bold;display:block;margin-bottom:6px}
+textarea{width:100%;min-height:70px;border-radius:8px;border:1px solid #ccc;padding:8px}
+input[type=text],input[type=date],select{width:100%;padding:8px;border-radius:8px;border:1px solid #ccc;margin-bottom:10px}
+.status{display:flex;gap:18px;margin-bottom:8px}
+button{background:#2563eb;color:white;border:none;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer}
+button:hover{background:#1e40af}
+footer{margin-top:18px;font-size:13px;color:#555}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Shopcheck – 10 Punkte Plan</h1>
+
+<label>Shop</label>
+<select name="shop">
+<option value="">Bitte auswählen</option>
+<option>Aschaffenburg</option>
+<option>Bad Homburg</option>
+<option>Friedberg</option>
+<option>Gaggenau</option>
+<option>Hanau</option>
+<option>Heilbronn</option>
+<option>Kirchheim u.T.</option>
+<option>Leonberg</option>
+<option>Edingen-Neckarhausen</option>
+<option>Haßloch</option>
+<option>Heidelberg</option>
+<option>Idar-Oberstein</option>
+<option>Kaiserslautern</option>
+<option>Karlsruhe Rheinstr.</option>
+<option>Mainz</option>
+<option>Mutterstadt</option>
+<option>Neunkirchen</option>
+<option>Pirmasens</option>
+<option>Saarlouis</option>
+<option>Trier</option>
+<option>Wörth</option>
+</select>
+
+<label>Datum</label>
+<input type="date" name="datum" />
+
+<label>Durchgeführt von</label>
+<input type="text" name="durchgefuehrt" />
+
+<div id="points"></div>
+
+<button onclick="window.print()">Als PDF speichern</button>
+<footer>Strg+P → Als PDF speichern</footer>
+</div>
+
+<script>
+const titles=[
+"Informationssysteme & PSHB-Stand",
+"Datenschutz am PoS",
+"Produktinformationen & Transparenz",
+"Shopausstattung & Auftreten",
+"Sicherheit & Versicherung",
+"EDV/IT & Systeme",
+"Personal & Trainingsstatus",
+"Dokumentenmanagement & Ablage",
+"Bestand & Warenbestandszählung (WBZ)",
+"Mängelmanagement & Nacharbeit"
+];
+const container=document.getElementById('points');
+titles.forEach((t,i)=>{
+ const div=document.createElement('div');
+ div.className='point';
+ div.innerHTML=`<h3>${i+1}. ${t}</h3>
+ <div class='status'>
+ <label><input type='radio' name='status${i}'> OK</label>
+ <label><input type='radio' name='status${i}'> Nicht OK</label>
+ </div>
+ <label>Notizen / Maßnahmen & Frist</label>
+ <textarea></textarea>`;
+ container.appendChild(div);
+});
+</script>
+</body>
+</html>
